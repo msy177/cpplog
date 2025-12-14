@@ -1,31 +1,24 @@
-# 强制指定shell，避免环境差异
-SHELL := /bin/bash
-# 编译工具和参数
-CXX := g++
-CXXFLAGS := -std=c++11 -Wall -g -O2 -I../include
-# 核心路径
-CORE_SRC_DIR := ../src
-# 自动查找文件
-CORE_SRCS := $(wildcard $(CORE_SRC_DIR)/*.cpp)
-TEST_SRCS := $(wildcard *.cpp)
-# 生成目标文件
-CORE_OBJS := $(CORE_SRCS:.cpp=.o)
-TEST_OBJS := $(TEST_SRCS:.cpp=.o)
-# 生成程序名（每个test cpp对应一个程序）
-TARGETS := $(TEST_SRCS:.cpp=)
+# 编译器配置
+CXX = g++
+# 编译选项：开启警告、调试信息、指定C++标准（可根据项目调整，比如c++17）
+CXXFLAGS = -Wall -g -std=c++11 -O2
+# 头文件搜索路径（上级的include目录）
+INCLUDES = -I../include
 
-# 默认目标：编译所有测试程序
-.PHONY: all clean
-all: $(TARGETS)
+# 目标可执行程序名称
+TARGET = test_sink
 
-# 关键规则：每个测试程序 = 测试o + 核心o
-%: %.o $(CORE_OBJS)
-    $(CXX) $(CXXFLAGS) -o $@ $^
+# 依赖的源文件：测试文件 + src目录的实现文件
+SRCS = test_sink.cpp \
+       ../src/cpplog_level.cpp \
+       ../src/cpplog_message.cpp \
+       ../src/cpplog_sink.cpp \
+       ../src/cpplog_logger.cpp
 
-# 编译o文件（核心+测试通用）
-%.o: %.cpp
-    $(CXX) $(CXXFLAGS) -c $< -o $@
+# 编译规则：生成可执行程序
+$(TARGET): $(SRCS)
+	$(CXX) $(CXXFLAGS) $(INCLUDES) -o $@ $(SRCS)
 
-# 清理所有产物
+# 清理规则：删除生成的可执行文件
 clean:
-    rm -rf $(CORE_OBJS) $(TEST_OBJS) $(TARGETS)
+	rm -f $(TARGET)
