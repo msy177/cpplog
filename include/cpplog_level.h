@@ -13,7 +13,7 @@ namespace cpplog{
         WARN,
         ERROR
     };
-    const char* get_log_level(LogLevel& log_level);
+    const char* get_log_level(LogLevel log_level);
 }
 
 #endif

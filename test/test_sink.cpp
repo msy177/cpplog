@@ -28,5 +28,6 @@ int main(){
 
     cpplog::LogLogger log_logger("test_logger",cpplog::LogLevel::DEBUG,"",sinks);
     log_logger.debug(__FILE__,__FUNCTION__,__LINE__,"test message,num :%d",10);
+    
 
 }

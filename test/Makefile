@@ -6,14 +6,15 @@ CXXFLAGS = -Wall -g -std=c++11 -O2
 INCLUDES = -I../include
 
 # 目标可执行程序名称
-TARGET = test_sink
+TARGET = test_format
 
 # 依赖的源文件：测试文件 + src目录的实现文件
-SRCS = test_sink.cpp \
+SRCS = test_format.cpp \
        ../src/cpplog_level.cpp \
        ../src/cpplog_message.cpp \
        ../src/cpplog_sink.cpp \
-       ../src/cpplog_logger.cpp
+       ../src/cpplog_logger.cpp \
+       ../src/cpplog_format.cpp
 
 # 编译规则：生成可执行程序
 $(TARGET): $(SRCS)

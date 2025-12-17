@@ -2,7 +2,7 @@
 
 namespace cpplog{
 
-      const char* get_log_level(LogLevel& log_level){
+      const char* get_log_level(LogLevel log_level){
         switch(log_level){
             case LogLevel::DEBUG:
                 return "DEBUG";
